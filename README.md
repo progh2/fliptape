@@ -28,3 +28,8 @@ node --test core.test.mjs
 python -m http.server 8385
 # Open http://localhost:8385 (localhost supports Service Workers).
 ```
+
+## 전체 화면 플레이어
+
+- 오른쪽 위의 점 세 개에서 **스킨 / 음악 폴더 / 재생 설정**을 열 수 있습니다. 메뉴가 닫혀 있으면 플레이어만 보입니다.
+- 카세트는 세로로 놓고, 신지의 S-DAT는 별도 남색 바디·PGM/TIME 표시·디지털 테이프 창을 갖춘 팬 스킨입니다. [공식 상품 디자인 참고](https://www.evastore.jp/shop/g/gA7083001/). 작품 이미지나 음원은 포함하지 않습니다.

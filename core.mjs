@@ -12,12 +12,13 @@ export function safeName(name,original){
  return (base?(base.toLowerCase().endsWith(ext.toLowerCase())?base:base+ext):original);
 }
 export const templates={
- tape:{id:'tape',name:'카세트',layout:'tape',label:'FLIPTAPE',serial:'R–01',sub:'AUTOREVERSE · STEREO'},
- wheel:{id:'wheel',name:'클릭휠',layout:'wheel',label:'Pocket Player',serial:'W–02',sub:'DIGITAL MUSIC'},
- yepp:{id:'yepp',name:'yepp풍',layout:'yepp',label:'Pocket Flash',serial:'F–03',sub:'FLASH MUSIC PLAYER'},
+ tape:{id:'tape',name:'카세트 · 세로형',layout:'tape',label:'FLIPTAPE',serial:'R–01',sub:'AUTOREVERSE · STEREO'},
+ wheel:{id:'wheel',name:'클릭휠 클래식',layout:'wheel',label:'Pocket Player',serial:'W–02',sub:'DIGITAL MUSIC'},
+ yepp:{id:'yepp',name:'yepp 스타일',layout:'yepp',label:'Pocket Flash',serial:'F–03',sub:'FLASH MUSIC PLAYER'},
+ sdat:{id:'sdat',name:'신지의 S-DAT',layout:'sdat',label:'S–DAT',serial:'',sub:'SUPER DIGITAL AUDIO TAPE'},
 };
 export function normalizeSkin(v){
- if(!v||typeof v!=='object'||!Object.hasOwn(templates,v.layout))throw Error('스킨 layout은 tape, wheel, yepp 중 하나여야 해요.');
+ if(!v||typeof v!=='object'||!Object.hasOwn(templates,v.layout))throw Error('스킨 layout은 tape, wheel, yepp, sdat 중 하나여야 해요.');
  const out={layout:v.layout};
  for(const key of ['name','label','serial','sub'])if(typeof v[key]==='string')out[key]=v[key].trim().slice(0,key==='sub'?34:23);
  if(!out.name)throw Error('스킨 이름을 입력해 주세요.');

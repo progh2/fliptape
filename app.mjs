@@ -1,6 +1,7 @@
 import {audioPattern,natural,withoutExtension,format,tapeSides,drawShuffle,wrappedAngle,safeName,templates,normalizeSkin,imageType,readMP3Tags} from './core.mjs';
 import {stored,remember} from './db.mjs';
 const $=id=>document.getElementById(id);
+const consolePanel=$('console');
 const audio=$('audio'),deck=$('deck'),modal=$('modal'),content=$('modalContent');
 const state={roots:[],albums:new Map(),tracks:new Map(),tags:new Map(),active:'',selected:'',queue:[],wheelView:'now',wheelIndex:0,source:'',load:0,reverse:false,importing:false};
 let pref={skin:'tape',custom:[],edits:{},covers:{},favorites:[],lists:[],playlist:'',repeat:0,shuffle:false,autoreverse:true,volume:1,pos:null,queue:[]};
@@ -39,18 +40,19 @@ const currArt=t=>pref.covers[t?.album]||state.tags.get(t?.id)?.cover||albumArt(a
 const layout=()=>deck.dataset.layout;
 const skinById=id=>templates[id]??pref.custom.find(x=>x.id===id);
 function applySkin(id){
- const skin=skinById(id)??templates.tape,base=templates[skin.layout];
+ const skin=skinById(id)??templates.tape,base=templates[skin.layout]??templates.tape;
  pref.skin=skin.id;deck.dataset.skin=skin.id;deck.dataset.layout=skin.layout;
  for(const [k,p] of [['shell','--shell'],['display','--display'],['accent','--skin'],['wheel','--wheel']]){
   if(skin[k])deck.style.setProperty(p,skin[k]);else deck.style.removeProperty(p);
  }
  $('deckLabel').replaceChildren((skin.label||base.label)+' ',el('b',{},skin.serial||base.serial));
  $('deckSerial').textContent=skin.sub||base.sub;
+ $('deckFeature').textContent=({tape:'AUTO REVERSE',sdat:'DIGITAL AUDIO',yepp:'MP3 / WMA'})[skin.layout]??'';
  state.wheelView='now';state.wheelIndex=0;
  renderSkins();renderPlayer();save();
 }
 function renderSkins(){
- $('themes').replaceChildren(...[...Object.values(templates),...pref.custom].map(s=>el('button',{'aria-pressed':String(s.id===pref.skin),on:()=>applySkin(s.id)},s.name)));
+ $('themes').replaceChildren(...[...Object.values(templates),...pref.custom].map(s=>el('button',{'aria-pressed':String(s.id===pref.skin),on:()=>{applySkin(s.id);consolePanel.close();}},s.name)));
 }
 const sortedAlbums=()=>[...state.albums.values()].sort((a,b)=>natural(a.name,b.name)||natural(a.path,b.path));
 const trackOrder=(a,b)=>natural(a.name,b.name);
@@ -115,6 +117,7 @@ async function chooseFolder(){
   if(!state.roots.some(x=>x.id===root.id))state.roots.push(root);
   try{await remember('roots',state.roots);}catch{inform('이 브라우저는 폴더를 다음 방문까지 기억하지 못해요.');}
   await loadDirectory(root);
+  consolePanel.close();
   state.selected=sortedAlbums().find(a=>a.id.startsWith(root.id+'/'))?.id??state.selected;
   $('filter').value='album';render();
  }catch(e){inform('폴더를 열지 못했어요. 파일 선택으로 다시 시도해 주세요.');}
@@ -129,7 +132,7 @@ function fromInputs(files,folders){
   if(m.has(p)){let j=2;while(m.has(j+'/'+p))j++;p=j+'/'+p;}m.set(p,{file:f});
  }
  const albums=addTracks(root,m);state.selected=albums[0]?.id??state.selected;$('filter').value='album';
- if(!state.queue.length&&albums[0])state.queue=[...albums[0].tracks];render();void hydrateAlbums(albums);
+ if(!state.queue.length&&albums[0])state.queue=[...albums[0].tracks];render();void hydrateAlbums(albums);consolePanel.close();
  inform('파일을 열었어요. 이 방식은 앱을 다시 열 때 음악을 다시 선택해야 해요.');
 }
 async function tagsFor(t){
@@ -158,7 +161,7 @@ function demo(){
   addTracks(root,entries);
   for(const t of state.albums.get(root.id+'/').tracks)state.tags.set(t,{artist:'FlipTape Lab'});
  }
- state.selected=root.id+'/';$('filter').value='album';render();inform('샘플 테이프를 넣었어요. PLAY를 눌러 들어보세요.');
+ state.selected=root.id+'/';$('filter').value='album';render();consolePanel.close();inform('샘플 테이프를 넣었어요. PLAY를 눌러 들어보세요.');
 }
 function activeList(){
  const a=state.albums.get(state.selected),filter=$('filter').value;
@@ -286,9 +289,10 @@ function renderPlayer(){
  $('screenMode').textContent=wheelOpen?({home:'MENU',albums:'ALBUMS',tracks:'SONGS',all:'SONGS',favorites:'FAVORITES',queue:'UP NEXT'}[state.wheelView]??'MENU'):'NOW PLAYING';
  $('now').hidden=wheelOpen;$('progress').hidden=wheelOpen;$('wheelMenu').hidden=!wheelOpen;if(wheelOpen)renderWheel();
  for(const b of deck.querySelectorAll('[data-act=play]')){
-  b.setAttribute('aria-label',audio.paused?'재생':'일시정지');b.querySelector('b').textContent=audio.paused?'▶':'Ⅱ';b.querySelector('small').textContent=audio.paused?'PLAY':'PAUSE';
+  b.setAttribute('aria-label',audio.paused?'재생':'일시정지');b.querySelector('b').textContent=b.classList.contains('w-bottom')?'▶︎‖':audio.paused?'▶︎':'❚❚';b.querySelector('small').textContent=audio.paused?'PLAY':'PAUSE';
  }
  $('shuffle').setAttribute('aria-pressed',String(pref.shuffle));$('repeat').textContent=['반복 꺼짐','전체 반복','한 곡 반복'][pref.repeat]??'반복 꺼짐';
+ $('datTrack').textContent=t?String((a?.tracks.indexOf(t.id)??-1)+1).padStart(2,'0'):'00';
  const fav=Boolean(t&&pref.favorites.includes(t.id));$('favorite').setAttribute('aria-pressed',String(fav));$('favorite').textContent=fav?'★':'☆';
  $('rescan').hidden=!state.roots.length;timeUI();
 }
@@ -306,7 +310,7 @@ function renderLibrary(){
  const shortlist=all.slice(0,400);
  for(const [i,id] of shortlist.entries()){
   const t=state.tracks.get(id),f=pref.favorites.includes(id);
-  fragment.append(el('li',{class:'track'+(id===state.active?' current':'')},el('button',{class:'track-main',title:t.name,on:()=>void playTrack(id,{list:all})},el('span',{},id===state.active?'▶':String(i+1).padStart(2,'0')),el('div',{},el('strong',{},title(t)),el('small',{},artist(t)||t.name))),el('button',{'aria-label':title(t)+' 즐겨찾기','aria-pressed':String(f),on:()=>favorite(id)},f?'★':'☆'),el('button',{'aria-label':title(t)+' 편집',on:()=>editTrack(t)},'⋯')));
+  fragment.append(el('li',{class:'track'+(id===state.active?' current':'')},el('button',{class:'track-main',title:t.name,on:()=>{consolePanel.close();void playTrack(id,{list:all});}},el('span',{},id===state.active?'▶':String(i+1).padStart(2,'0')),el('div',{},el('strong',{},title(t)),el('small',{},artist(t)||t.name))),el('button',{'aria-label':title(t)+' 즐겨찾기','aria-pressed':String(f),on:()=>favorite(id)},f?'★':'☆'),el('button',{'aria-label':title(t)+' 편집',on:()=>editTrack(t)},'⋯')));
  }
  if(!shortlist.length)fragment.append(el('li',{class:'empty'},albums.length?'이 목록에 곡이 없어요. 검색어나 보기 설정을 바꿔 보세요.':'음악 폴더를 열거나 샘플 테이프를 넣어 보세요.'));
  if(all.length>shortlist.length)fragment.append(el('li',{class:'empty'},'표시 '+shortlist.length+' / '+all.length+'곡 · 검색으로 좁혀 보세요. 대기열에는 목록 전체가 들어가요.'));
@@ -317,6 +321,7 @@ function timeUI(){
  const seeking=$('seek');
  if(document.activeElement!==seeking||!seeking.matches(':active'))seeking.value=Number.isFinite(audio.currentTime)?audio.currentTime:0;
  seeking.max=Number.isFinite(audio.duration)?audio.duration:0;seeking.disabled=!(audio.duration>0);
+ $('datTime').textContent=format(audio.currentTime).padStart(5,'0');
  $('elapsed').textContent=format(audio.currentTime);$('duration').textContent=format(audio.duration);
 }
 function favorite(id){
@@ -413,7 +418,7 @@ function settings(){
  ['기기 색','shell','#a49b86'],['화면 색','display','#ccd3a0'],['버튼 색','accent','#ffb848'],['휠 색','wheel','#e3e4df']
  ].map(([k,n,v])=>field(k,v,{type:'color',name:n})));
  function colorsFor(s){
-  const palettes={tape:['#a49b86','#ccd3a0','#f5a63a','#e3e4df'],wheel:['#e6e6df','#dfebf4','#3276a7','#e3e4df'],yepp:['#404951','#a5dc97','#a0e7b0','#e3e4df']};
+  const palettes={tape:['#a49b86','#ccd3a0','#f5a63a','#e3e4df'],wheel:['#e6e6df','#dfebf4','#3276a7','#e3e4df'],yepp:['#404951','#a5dc97','#a0e7b0','#e3e4df'],sdat:['#343b55','#bac6bd','#d4d9df','#b8beca']};
   for(const [i,n] of ['shell','display','accent','wheel'].entries())form.elements[n].value=s?.[n]??palettes[s?.layout??layout.value][i];
  }
  layout.addEventListener('change',()=>colorsFor({layout:layout.value}));
@@ -520,6 +525,17 @@ $('playlistDelete').onclick=()=>{
   pref.lists=pref.lists.filter(x=>x.id!==p.id);pref.playlist=pref.lists[0]?.id??'';save();modal.close();render();
  }));
 };
+function pane(id){
+ for(const b of consolePanel.querySelectorAll('[data-pane]'))b.setAttribute('aria-pressed',String(b.dataset.pane===id));
+ for(const panel of consolePanel.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==id;
+ consolePanel.scrollTop=0;
+}
+$('corner').onclick=()=>{pane(state.tracks.size?'skins':'music');consolePanel.showModal();};
+$('closeConsole').onclick=()=>consolePanel.close();
+consolePanel.addEventListener('click',e=>{
+ const b=e.target.closest('[data-pane]');if(b)pane(b.dataset.pane);
+ if(e.target===consolePanel){const r=consolePanel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)consolePanel.close();}
+});
 $('settings').onclick=settings;$('help').onclick=help;$('closeModal').onclick=()=>modal.close();
 $('volume').oninput=e=>{pref.volume=Number(e.target.value);audio.volume=pref.volume;save();};
 $('seek').oninput=e=>jumpTo(Number(e.target.value));$('seek').onchange=position;
@@ -538,7 +554,7 @@ if('mediaSession' in navigator){
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('install').hidden=false;});
 window.addEventListener('appinstalled',()=>{$('install').hidden=true;installEvent=null;inform('FlipTape를 설치했어요.');});
 $('install').onclick=async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('install').hidden=true;}};
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 async function restorePosition(){
  if(!current()&&pref.pos&&state.tracks.has(pref.pos.id)){
   const t=state.tracks.get(pref.pos.id);state.selected=t.album;

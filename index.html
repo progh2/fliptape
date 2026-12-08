@@ -8,49 +8,52 @@
 <title>FlipTape · 로컬 레트로 플레이어</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=1">
-<script type="module" src="./app.mjs?v=1"></script>
+<link rel="stylesheet" href="./style.css?v=2">
+<script type="module" src="./app.mjs?v=2"></script>
 </head>
 <body>
-<header class="top">
-<div class="wordmark"><span class="logo" aria-hidden="true">Ⅱ</span><div><h1>FlipTape</h1><p>PRIVATE AUDIO SYSTEM <span>01</span></p></div></div>
-<div class="header-actions"><button id="install" hidden>앱 설치</button><button id="settings" aria-label="설정">⚙</button></div>
-</header>
-<main>
-<section class="hero">
-<div class="intro"><p class="eyebrow"><i></i> OFFLINE BY DESIGN</p><h2>내 음악을<br>다시 감다<span>.</span></h2><p>폴더 하나가 테이프 한 개. 음악은 기기 밖으로 나가지 않아요.</p></div>
-<div class="import"><button id="choose" class="accent">＋ 음악 폴더 열기</button><button id="filesButton">파일 선택</button><button id="demo">샘플 테이프</button><input id="folderInput" type="file" webkitdirectory multiple hidden><input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.flac,.ogg,.opus,.aac,.wav" multiple hidden></div>
-</section>
-<div class="layout">
-<section class="deck-zone" aria-label="플레이어">
-<div class="section-head"><strong><span>01</span> PLAYER</strong><div class="themes" id="themes" role="group" aria-label="스킨"></div></div>
-<div class="deck" id="deck" data-skin="tape" data-layout="tape">
+<main class="stage">
+<div class="deck" id="deck" aria-label="음악 플레이어" data-skin="tape" data-layout="tape">
 <div class="device-label"><strong id="deckLabel">FLIPTAPE <b>R–01</b></strong><span id="deckSerial">AUTOREVERSE · STEREO</span></div>
-<div class="tape-door">
+<div class="tape-door"><div class="door-mark" aria-hidden="true">▰ &nbsp; STEREO CASSETTE</div>
 <div class="cassette"><div class="tape-label" id="tapeLabel"><span id="tapeCover" class="tape-cover"></span><div><small id="tapeSide">SIDE A · LOCAL</small><strong id="tapeName">NO TAPE</strong></div><b id="bigSide">A</b></div>
 <div class="reel-window" aria-hidden="true"><div class="reel"></div><div class="tape-line"></div><div class="reel"></div></div><div class="tape-bottom" aria-hidden="true"><i></i><i></i></div></div>
-</div>
+<span class="dat-door-mark" aria-hidden="true">S-DAT <small>SUPER DIGITAL AUDIO TAPE</small></span></div>
 <div class="lcd" id="lcd">
-<div class="lcd-top"><span id="screenMode">NOW PLAYING</span><span id="screenCount">00 / 00</span></div>
+<div class="dat-readout" aria-hidden="true"><div><small>PGM NO.</small><b id="datTrack">00</b></div><div><small>TIME</small><b id="datTime">00:00</b></div></div><div class="lcd-top"><span id="screenMode">NOW PLAYING</span><span id="screenCount">00 / 00</span></div>
 <div class="now" id="now"><span class="cover" id="nowCover" aria-hidden="true">♫</span><div><h3 id="nowTitle">재생할 곡을 골라 주세요</h3><p id="nowInfo">LOCAL AUDIO · 대기 중</p></div></div>
 <div id="wheelMenu" hidden><ol id="wheelList"></ol></div>
 <div class="progress" id="progress"><label class="sr" for="seek">재생 위치</label><input id="seek" type="range" min="0" max="0" value="0" step="0.1"><div><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div>
 </div>
 <div id="tapeControls" class="keys">
 <button data-act="reverse" aria-label="테이프 면 뒤집기" title="테이프 면 뒤집기"><b>⇄</b><small>REVERSE</small></button>
-<button data-act="rw" aria-label="10초 뒤로 감기"><b>⏪</b><small>REW</small></button>
-<button data-act="play" class="play-button" aria-label="재생"><b>▶</b><small>PLAY</small></button>
-<button data-act="ff" aria-label="10초 앞으로 감기"><b>⏩</b><small>FF</small></button>
+<button data-act="rw" aria-label="10초 뒤로 감기"><b>◀︎◀︎</b><small>REW</small></button>
+<button data-act="play" class="play-button" aria-label="재생"><b>▶︎</b><small>PLAY</small></button>
+<button data-act="ff" aria-label="10초 앞으로 감기"><b>▶︎▶︎</b><small>FF</small></button>
 <button data-act="stop" aria-label="정지"><b>■</b><small>STOP</small></button>
 </div>
 <div id="wheel" class="wheel" aria-label="클릭휠. 둘레를 돌려 목록을 탐색하고 가운데 버튼으로 선택">
-<button id="wheelTop" data-act="menu" class="w-top">MENU</button><button class="w-left" data-act="prev" aria-label="이전 곡">◀◀</button><button class="w-center" data-act="select" aria-label="선택"></button><button class="w-right" data-act="next" aria-label="다음 곡">▶▶</button><button class="w-bottom" data-act="play" aria-label="재생"><b>▶</b><small class="sr">PLAY</small></button>
+<button id="wheelTop" data-act="menu" class="w-top">MENU</button><button class="w-left" data-act="prev" aria-label="이전 곡">◀︎◀︎</button><button class="w-center" data-act="select" aria-label="선택"></button><button class="w-right" data-act="next" aria-label="다음 곡">▶︎▶︎</button><button class="w-bottom" data-act="play" aria-label="재생"><b aria-hidden="true">▶︎‖</b><small class="sr">PLAY</small></button>
 </div>
-<div class="deck-bottom"><span>STEREO <i></i></span><div class="mini-keys"><button data-act="prev" aria-label="이전 곡">|◀</button><button data-act="next" aria-label="다음 곡">▶|</button></div><span id="playState">STANDBY</span></div>
+<div class="flash-keys" aria-label="곡 탐색"><button data-act="prev" aria-label="이전 곡">|◀</button><button data-act="play" aria-label="재생"><b>▶︎</b><small class="sr">PLAY</small></button><button data-act="next" aria-label="다음 곡">▶|</button></div>
+<div class="deck-bottom"><span><i></i> <span id="playState">STANDBY</span></span><span id="deckFeature">AUTO REVERSE</span></div>
+<button type="button" id="corner" class="corner" aria-label="스킨 및 음악 폴더 메뉴" aria-haspopup="dialog" aria-controls="console">···</button>
 </div>
-<div class="player-tools" role="group" aria-label="재생 옵션"><button id="shuffle" aria-pressed="false">셔플</button><button id="repeat">반복 꺼짐</button><button id="favorite" aria-label="현재 곡 즐겨찾기" aria-pressed="false">☆</button><label>볼륨 <input type="range" id="volume" min="0" max="1" step=".05" value="1"></label></div>
 <p id="notice" role="status"></p>
+</main>
+<dialog id="console" aria-labelledby="consoleTitle">
+<button type="button" id="closeConsole" class="close" aria-label="플레이어로 돌아가기">×</button>
+<h2 id="consoleTitle">플레이어 메뉴</h2>
+<nav class="console-tabs" aria-label="플레이어 메뉴">
+<button type="button" data-pane="skins" aria-pressed="true">스킨</button>
+<button type="button" data-pane="music" aria-pressed="false">음악 폴더</button>
+<button type="button" data-pane="options" aria-pressed="false">재생 설정</button>
+</nav>
+<section data-panel="skins" aria-label="스킨 선택">
+<div class="themes" id="themes" role="group" aria-label="스킨"></div>
+<button type="button" id="settings">내 스킨 · 기억한 폴더 관리</button>
 </section>
+<section data-panel="music" aria-label="음악 폴더" hidden><div class="import"><button id="choose" class="accent">＋ 음악 폴더 열기</button><button id="filesButton">파일 선택</button><button id="demo">샘플 테이프</button><input id="folderInput" type="file" webkitdirectory multiple hidden><input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.flac,.ogg,.opus,.aac,.wav" multiple hidden></div>
 <section class="library-zone" aria-label="음악 보관함">
 <div class="section-head"><strong><span>02</span> LIBRARY</strong><button id="rescan" hidden>폴더 다시 읽기</button></div>
 <div class="library-panel">
@@ -60,10 +63,10 @@
 <div id="playlistTools" hidden class="playlist-tools"><select id="playlistSelect" aria-label="재생목록 선택"></select><button id="playlistNew">＋ 새 목록</button><button id="playlistDelete">삭제</button></div>
 <ol id="tracks"></ol>
 </div>
-</section>
-</div>
-</main>
-<footer>FLIPTAPE <span>✦</span> LOCAL FILES ONLY <button id="help">사용법</button></footer>
+</section></section>
+<section data-panel="options" aria-label="재생 설정" hidden><div class="player-tools" role="group" aria-label="재생 옵션"><button id="shuffle" aria-pressed="false">셔플</button><button id="repeat">반복 꺼짐</button><button id="favorite" aria-label="현재 곡 즐겨찾기" aria-pressed="false">☆</button><label>볼륨 <input type="range" id="volume" min="0" max="1" step=".05" value="1"></label></div>
+<div class="modal-actions"><button id="install" hidden>앱 설치</button><button id="help">사용법</button></div></section>
+</dialog>
 <dialog id="modal" aria-label="FlipTape 설정 및 편집"><div id="modalContent"></div><button id="closeModal" class="close" aria-label="닫기">×</button></dialog>
 <audio id="audio" preload="metadata"></audio>
 </body></html>
