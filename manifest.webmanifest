@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "FlipTape · 로컬 레트로 플레이어",
+  "short_name": "FlipTape",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14130f",
+  "theme_color": "#14130f",
+  "description": "폴더를 테이프로, 음악을 손끝으로. 로컬 MP3 플레이어.",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
