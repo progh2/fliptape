@@ -1,5 +1,5 @@
-import {mountHardware,setLid,updateHardware,setHardwareTime} from './heritage.mjs?v=3';
-import {audioPattern,natural,withoutExtension,format,tapeSides,drawShuffle,wrappedAngle,safeName,templates,normalizeSkin,imageType,readMP3Tags} from './core.mjs?v=3';
+import {mountHardware,setLid,updateHardware,setHardwareTime} from './heritage.mjs?v=4';
+import {audioPattern,natural,withoutExtension,format,tapeSides,drawShuffle,wrappedAngle,safeName,templates,normalizeSkin,imageType,readMP3Tags} from './core.mjs?v=4';
 import {stored,remember} from './db.mjs';
 const $=id=>document.getElementById(id);
 const consolePanel=$('console');
@@ -175,6 +175,41 @@ function anthem(){
  }
  state.selected='anthem/';$('filter').value='album';render();consolePanel.close();
  void playTrack(state.albums.get('anthem/').tracks[0]);
+}
+const SHINJI_TRACKS=[
+ {name:'You are the only one',id:'1522819562',track:36},
+ {name:'蒼いレジェンド',id:'1522819563',track:37},
+];
+function shinjiSamples(){
+ const preview=el('div',{class:'sdat-preview'});
+ const appleUrl=id=>'https://embed.music.apple.com/jp/album/-/1522819435?i='+id;
+ const rows=SHINJI_TRACKS.map(({name,id,track})=>el('div',{class:'sdat-row'},
+  el('strong',{},name),el('small',{},'미츠이시 코토노 · 《에반게리온 신극장판: 서》 OST #'+track),
+  el('div',{class:'modal-actions'},
+   action(name+' 미리 듣기',()=>{
+    audio.pause();
+    preview.replaceChildren(el('iframe',{title:name+' · Apple Music',src:appleUrl(id),allow:'autoplay; encrypted-media',referrerpolicy:'strict-origin-when-cross-origin'}));
+   }),
+   el('a',{href:'https://music.apple.com/jp/album/-/1522819435?i='+id,target:'_blank',rel:'noopener'},'Apple Music에서 열기'))));
+ const local=el('input',{type:'file',accept:'audio/*,.mp3,.m4a,.flac,.ogg,.opus,.aac,.wav',multiple:'',hidden:''});
+ local.addEventListener('change',()=>{
+  const files=[...local.files].filter(f=>audioPattern.test(f.name));
+  if(!files.length)return;
+  const root={id:'sdat-local-'+crypto.randomUUID(),name:'신지의 S-DAT · 내 음원'};
+  const a=addTracks(root,new Map(files.map(file=>[file.name,{file}])))[0];
+  if(!a)return;
+  state.selected=a.id;$('filter').value='album';
+  modal.close();consolePanel.close();applySkin('sdat');render();
+  void playTrack(a.tracks[0],{list:a.tracks});
+ });
+ modal.addEventListener('close',()=>preview.replaceChildren(),{once:true});
+ show('신지의 S-DAT 음악',
+  msg('신지가 극중 S-DAT로 듣던 두 곡이에요. 미리 듣기는 Apple Music에서 열리며 인터넷이 필요해요.'),
+  ...rows,preview,
+  action('내 음원을 S-DAT로 재생',()=>local.click(),'accent'),local,
+  msg('내 음원 파일을 열면 신지의 스킨에서 바로 재생돼요. 파일은 업로드하지 않아요.'),
+  el('p',{},el('a',{href:'https://www.evangelion.jp/1_0/ost.html',target:'_blank',rel:'noopener'},'공식 OST 수록곡'),
+    ' · ',el('a',{href:'https://lnk.to/EVANGELION1-ost',target:'_blank',rel:'noopener'},'다른 공식 감상 서비스')));
 }
 function activeList(){
  const a=state.albums.get(state.selected),filter=$('filter').value;
@@ -527,6 +562,7 @@ $('folderInput').onchange=e=>{fromInputs(e.target.files,true);e.target.value='';
 $('fileInput').onchange=e=>{fromInputs(e.target.files,false);e.target.value='';};
 $('demo').onclick=demo;
 $('anthem').onclick=anthem;
+$('shinjiSamples').onclick=shinjiSamples;
 $('rescan').onclick=async()=>{
  if(state.importing)return;state.importing=true;
  try{

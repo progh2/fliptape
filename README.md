@@ -51,3 +51,7 @@ CD·MD와 카세트의 OPEN으로 덮개 안을 볼 수 있습니다. 실제 CD/
 ### 샘플 음원 출처
 
 - **2018 애국가 (오케스트라) 1절** · 안익태(작곡), 박인영(편곡), 최수열(지휘), 서울시립교향악단(연주). [한국저작권위원회 공유마당](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13209173) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [위키미디어 보관본](https://commons.wikimedia.org/wiki/File:National_Anthem_of_Republic_of_Korea_2018_Orchestral_(1_Verse_Version).ogg)의 Ogg 파일을 수정 없이 사용했습니다.
+
+### 신지의 S-DAT 음악
+
+음악 폴더 메뉴의 **신지의 S-DAT 음악**에서 미츠이시 코토노의 「You are the only one」, 「蒼いレジェンド」를 선택할 수 있습니다. [공식 OST](https://www.evangelion.jp/1_0/ost.html) 36·37번에 수록된 극중 S-DAT 곡입니다. 음악 원본을 앱에 포함하지 않습니다. 미리 듣기는 사용자 선택 뒤 Apple Music의 공식 임베드가 제공하며, 지역·네트워크에 따라 [공식 감상 서비스](https://lnk.to/EVANGELION1-ost)를 이용할 수 있습니다. 로컬 음원이 있으면 **내 음원을 S-DAT로 재생**으로 파일을 열 수 있습니다.
