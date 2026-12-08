@@ -1,6 +1,6 @@
 const base=new URL('./',self.location.href);
-const cacheName='fliptape-'+base.pathname+'-v2';
-const names=['./','./index.html','./style.css?v=2','./app.mjs?v=2','./core.mjs','./db.mjs','./icon.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest','./demo-amber.mp3','./demo-violet.mp3','./demo-night.mp3','./demo-dawn.mp3'];
+const cacheName='fliptape-'+base.pathname+'-v3';
+const names=['./','./index.html','./style.css?v=3','./app.mjs?v=3','./core.mjs?v=3','./heritage.mjs?v=3','./heritage.css?v=3','./demo-anthem.ogg','./db.mjs','./icon.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest','./demo-amber.mp3','./demo-violet.mp3','./demo-night.mp3','./demo-dawn.mp3'];
 const allowed=new Set(names.map(p=>new URL(p,base).href));
 self.addEventListener('install',ev=>ev.waitUntil(caches.open(cacheName).then(c=>c.addAll(names.map(p=>new Request(new URL(p,base),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',ev=>ev.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('fliptape-'+base.pathname+'-')&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

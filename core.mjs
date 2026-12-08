@@ -15,10 +15,15 @@ export const templates={
  tape:{id:'tape',name:'카세트 · 세로형',layout:'tape',label:'FLIPTAPE',serial:'R–01',sub:'AUTOREVERSE · STEREO'},
  wheel:{id:'wheel',name:'클릭휠 클래식',layout:'wheel',label:'Pocket Player',serial:'W–02',sub:'DIGITAL MUSIC'},
  yepp:{id:'yepp',name:'yepp 스타일',layout:'yepp',label:'Pocket Flash',serial:'F–03',sub:'FLASH MUSIC PLAYER'},
+ ex610:{id:'ex610',name:'Sony WM-EX610 · 카세트',layout:'tape',model:'wm-ex610'},
+ px1000:{id:'px1000',name:'Aiwa HS-PX1000 · 카세트',layout:'tape',model:'hs-px1000'},
+ t5v:{id:'t5v',name:'Samsung yepp YP-T5V',layout:'yepp',model:'yp-t5v'},
+ cd:{id:'cd',name:'Sony D-EJ2000 · CD',layout:'cd',model:'d-ej2000'},
+ md:{id:'md',name:'Sony MZ-NE410 · Net MD',layout:'md',model:'mz-ne410'},
  sdat:{id:'sdat',name:'신지의 S-DAT',layout:'sdat',label:'S–DAT',serial:'',sub:'SUPER DIGITAL AUDIO TAPE'},
 };
 export function normalizeSkin(v){
- if(!v||typeof v!=='object'||!Object.hasOwn(templates,v.layout))throw Error('스킨 layout은 tape, wheel, yepp, sdat 중 하나여야 해요.');
+ if(!v||typeof v!=='object'||!Object.hasOwn(templates,v.layout))throw Error('스킨 layout은 tape, wheel, yepp, sdat, cd, md 중 하나여야 해요.');
  const out={layout:v.layout};
  for(const key of ['name','label','serial','sub'])if(typeof v[key]==='string')out[key]=v[key].trim().slice(0,key==='sub'?34:23);
  if(!out.name)throw Error('스킨 이름을 입력해 주세요.');

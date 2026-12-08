@@ -1,4 +1,5 @@
-import {audioPattern,natural,withoutExtension,format,tapeSides,drawShuffle,wrappedAngle,safeName,templates,normalizeSkin,imageType,readMP3Tags} from './core.mjs';
+import {mountHardware,setLid,updateHardware,setHardwareTime} from './heritage.mjs?v=3';
+import {audioPattern,natural,withoutExtension,format,tapeSides,drawShuffle,wrappedAngle,safeName,templates,normalizeSkin,imageType,readMP3Tags} from './core.mjs?v=3';
 import {stored,remember} from './db.mjs';
 const $=id=>document.getElementById(id);
 const consolePanel=$('console');
@@ -42,6 +43,9 @@ const skinById=id=>templates[id]??pref.custom.find(x=>x.id===id);
 function applySkin(id){
  const skin=skinById(id)??templates.tape,base=templates[skin.layout]??templates.tape;
  pref.skin=skin.id;deck.dataset.skin=skin.id;deck.dataset.layout=skin.layout;
+ const model=skin.model??(['cd','md'].includes(skin.layout)?base.model:'');
+ deck.dataset.model=model;$('hardware').hidden=!model;
+ mountHardware($('hardware'),model);
  for(const [k,p] of [['shell','--shell'],['display','--display'],['accent','--skin'],['wheel','--wheel']]){
   if(skin[k])deck.style.setProperty(p,skin[k]);else deck.style.removeProperty(p);
  }
@@ -162,6 +166,15 @@ function demo(){
   for(const t of state.albums.get(root.id+'/').tracks)state.tags.set(t,{artist:'FlipTape Lab'});
  }
  state.selected=root.id+'/';$('filter').value='album';render();consolePanel.close();inform('샘플 테이프를 넣었어요. PLAY를 눌러 들어보세요.');
+}
+function anthem(){
+ const root={id:'anthem',name:'애국가 · 2018 오케스트라'};
+ if(!state.albums.has('anthem/')){
+  addTracks(root,[['애국가 (오케스트라 1절).ogg',{demo:'./demo-anthem.ogg'}]]);
+  state.tags.set(state.albums.get('anthem/').tracks[0],{artist:'서울시립교향악단 · 최수열 지휘'});
+ }
+ state.selected='anthem/';$('filter').value='album';render();consolePanel.close();
+ void playTrack(state.albums.get('anthem/').tracks[0]);
 }
 function activeList(){
  const a=state.albums.get(state.selected),filter=$('filter').value;
@@ -288,10 +301,11 @@ function renderPlayer(){
  const wheelOpen=layout()==='wheel'&&state.wheelView!=='now';
  $('screenMode').textContent=wheelOpen?({home:'MENU',albums:'ALBUMS',tracks:'SONGS',all:'SONGS',favorites:'FAVORITES',queue:'UP NEXT'}[state.wheelView]??'MENU'):'NOW PLAYING';
  $('now').hidden=wheelOpen;$('progress').hidden=wheelOpen;$('wheelMenu').hidden=!wheelOpen;if(wheelOpen)renderWheel();
- for(const b of deck.querySelectorAll('[data-act=play]')){
+ for(const b of deck.querySelectorAll('[data-act=play]:not(.hw-key)')){
   b.setAttribute('aria-label',audio.paused?'재생':'일시정지');b.querySelector('b').textContent=b.classList.contains('w-bottom')?'▶︎‖':audio.paused?'▶︎':'❚❚';b.querySelector('small').textContent=audio.paused?'PLAY':'PAUSE';
  }
  $('shuffle').setAttribute('aria-pressed',String(pref.shuffle));$('repeat').textContent=['반복 꺼짐','전체 반복','한 곡 반복'][pref.repeat]??'반복 꺼짐';
+ updateHardware({title:t?title(t):'',album:a?.name,index:t?(a?.tracks.indexOf(t.id)??-1)+1:0,side,playing:!audio.paused,time:format(audio.currentTime)});
  $('datTrack').textContent=t?String((a?.tracks.indexOf(t.id)??-1)+1).padStart(2,'0'):'00';
  const fav=Boolean(t&&pref.favorites.includes(t.id));$('favorite').setAttribute('aria-pressed',String(fav));$('favorite').textContent=fav?'★':'☆';
  $('rescan').hidden=!state.roots.length;timeUI();
@@ -321,6 +335,7 @@ function timeUI(){
  const seeking=$('seek');
  if(document.activeElement!==seeking||!seeking.matches(':active'))seeking.value=Number.isFinite(audio.currentTime)?audio.currentTime:0;
  seeking.max=Number.isFinite(audio.duration)?audio.duration:0;seeking.disabled=!(audio.duration>0);
+ setHardwareTime(format(audio.currentTime));
  $('datTime').textContent=format(audio.currentTime).padStart(5,'0');
  $('elapsed').textContent=format(audio.currentTime);$('duration').textContent=format(audio.duration);
 }
@@ -407,7 +422,7 @@ function saveSkin(s){
  const v={...normalizeSkin(s),id:crypto.randomUUID()};pref.custom.push(v);applySkin(v.id);return v;
 }
 function settings(){
- const form=el('form'),layout=el('select',{name:'layout'},...Object.values(templates).map(s=>el('option',{value:s.layout},s.name)));
+ const form=el('form'),layout=el('select',{name:'layout'},...Object.values(templates).filter(s=>s.id===s.layout).map(s=>el('option',{value:s.layout},s.name)));
  const auto=el('input',{type:'checkbox'});auto.checked=pref.autoreverse;auto.addEventListener('change',()=>{pref.autoreverse=auto.checked;save();});
  const result=errOut();
  const json=el('input',{type:'file',accept:'.json,application/json',hidden:''});
@@ -418,7 +433,7 @@ function settings(){
  ['기기 색','shell','#a49b86'],['화면 색','display','#ccd3a0'],['버튼 색','accent','#ffb848'],['휠 색','wheel','#e3e4df']
  ].map(([k,n,v])=>field(k,v,{type:'color',name:n})));
  function colorsFor(s){
-  const palettes={tape:['#a49b86','#ccd3a0','#f5a63a','#e3e4df'],wheel:['#e6e6df','#dfebf4','#3276a7','#e3e4df'],yepp:['#404951','#a5dc97','#a0e7b0','#e3e4df'],sdat:['#343b55','#bac6bd','#d4d9df','#b8beca']};
+  const palettes={tape:['#a49b86','#ccd3a0','#f5a63a','#e3e4df'],wheel:['#e6e6df','#dfebf4','#3276a7','#e3e4df'],yepp:['#404951','#a5dc97','#a0e7b0','#e3e4df'],sdat:['#343b55','#bac6bd','#d4d9df','#b8beca'],cd:['#c8c9ca','#c0c7a5','#909599','#bbbfc3'],md:['#33363f','#b8bd9c','#b4b5b8','#8a8d93']};
   for(const [i,n] of ['shell','display','accent','wheel'].entries())form.elements[n].value=s?.[n]??palettes[s?.layout??layout.value][i];
  }
  layout.addEventListener('change',()=>colorsFor({layout:layout.value}));
@@ -442,15 +457,27 @@ function settings(){
  show('재생과 스킨 설정',form,...(state.roots.length?[msg('기억한 음악 폴더 · 연결 해제는 원본을 지우지 않아요.'),rootList]:[]));
 }
 function help(){
+ const anthemCredit=el('p',{},'애국가 (2018 오케스트라 1절) · 안익태, 박인영, 최수열, 서울시립교향악단. ',
+  el('a',{href:'https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13209173',target:'_blank',rel:'noopener'},'공유마당 원본'),' · ',
+  el('a',{href:'https://creativecommons.org/licenses/by/4.0/',target:'_blank',rel:'noopener'},'CC BY 4.0'),' · 위키미디어 보관본을 그대로 사용.');
+
  show('FlipTape 사용법',
   msg('음악 폴더를 선택하면 음악이 든 하위 폴더도 각각 하나의 테이프로 표시돼요. 이 앱은 음악을 서버에 올리지 않아요.'),
   msg('카세트: REW / FF는 10초 이동, REVERSE는 현재 폴더의 반대 면 첫 곡으로 이동해요. 두 면은 파일명 순으로 반씩 나뉘어요.'),
   msg('클릭휠: MENU를 누른 뒤 휠 둘레를 손가락으로 돌려 선택을 이동하고, 가운데 버튼으로 실행하세요. PC에서는 마우스 드래그와 방향키도 쓸 수 있어요.'),
   msg('안드로이드 Chrome의 메뉴에서 “앱 설치” 또는 “홈 화면에 추가”를 고르세요. 첫 방문 후 인터넷이 없어도 앱을 열 수 있지만, 브라우저가 음악 폴더 접근을 다시 물을 수 있어요. 잠금화면 재생과 다음 곡 전환은 기기 설정과 브라우저에 따라 달라요.'),
+  anthemCredit,
   msg('곡의 ⋯에서 표시 제목·아티스트를 편집하거나 새 이름으로 복사본을 받을 수 있어요. 테이프의 연필로 커버를 선택하세요. 음악 원본은 바뀌지 않아요.'));
 }
 function handleAct(k){
- if(k==='play')togglePlay();
+ if(k==='play'){setLid(false);togglePlay();}
+ else if(k==='lid'){if(setLid())audio.pause();}
+ else if(k==='music'||k==='options'){pane(k);if(!consolePanel.open)consolePanel.showModal();}
+ else if(k==='volUp'||k==='volDown'){
+  const next=Math.max(0,Math.min(1,Math.round((audio.volume+(k==='volUp'?.1:-.1))*10)/10));
+  audio.volume=next;pref.volume=next;$('volume').value=next;save();
+  inform('볼륨 '+Math.round(next*100)+'%',1000);
+ }
  else if(k==='stop')stop();
  else if(k==='prev')skip(-1);
  else if(k==='next')skip(1);
@@ -499,6 +526,7 @@ $('choose').onclick=chooseFolder;$('filesButton').onclick=()=>$('fileInput').cli
 $('folderInput').onchange=e=>{fromInputs(e.target.files,true);e.target.value='';};
 $('fileInput').onchange=e=>{fromInputs(e.target.files,false);e.target.value='';};
 $('demo').onclick=demo;
+$('anthem').onclick=anthem;
 $('rescan').onclick=async()=>{
  if(state.importing)return;state.importing=true;
  try{

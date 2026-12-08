@@ -33,3 +33,21 @@ python -m http.server 8385
 
 - 오른쪽 위의 점 세 개에서 **스킨 / 음악 폴더 / 재생 설정**을 열 수 있습니다. 메뉴가 닫혀 있으면 플레이어만 보입니다.
 - 카세트는 세로로 놓고, 신지의 S-DAT는 별도 남색 바디·PGM/TIME 표시·디지털 테이프 창을 갖춘 팬 스킨입니다. [공식 상품 디자인 참고](https://www.evastore.jp/shop/g/gA7083001/). 작품 이미지나 음원은 포함하지 않습니다.
+
+## 실물 모델을 바탕으로 한 스킨
+
+아래 모델을 참고해 본체 정면을 CSS로 다시 그렸습니다. 제품 사진이나 공식 로고 파일은 앱에 포함하지 않으며, 제조사 공식 앱이 아닙니다. 외곽 비율은 명시된 치수를 기준으로 하고, 조작부의 면적과 배치는 터치 화면용으로 조정했습니다.
+
+| 스킨 | 정면 비율 기준 | 앱의 조작부 |
+| --- | --- | --- |
+| [Sony WM-EX610](https://www.sony.jp/ServiceArea/impdf/pdf/3222184011.pdf) | 77.7 × 109.1 mm | 은색 세로 본체와 LCD 유선 리모컨. REW/FF는 10초, 리버스는 폴더의 반대 면. |
+| [Aiwa HS-PX1000](https://www.hifi-archiv.info/Aiwa/1993%20Aiwa%20Programm%201-93.pdf) | 76.2 × 107.5 mm | 티타늄색 본체, 재생 상태에 반응하는 스펙트럼풍 표시, 유선 리모컨. |
+| [Samsung yepp YP-T5V](https://device.report/m/68769fb556178348df9cd96e533fa45ec6db2f89ac00ebbf79d68d2f81d4186d.pdf) | 23 × 54 mm | 파란 본체, LCD와 조그 버튼 내장. LCD 글자는 휴대폰에서 바로 읽도록 배치했습니다. |
+| [Sony D-EJ2000](https://www.sony.co.kr/electronics/support/product/d-ej2000/manuals) | 127 × 133.8 mm | 원형 실버 덮개, RM-MC32EL을 참고한 LCD 유선 리모컨. |
+| [Sony MZ-NE410](https://www.sony.com/electronics/support/other-portable-music-players-minidisc-portable/mz-ne410) | 81 × 74.4 mm | 짙은 회색 본체, 보라색 LCD와 오른쪽 조작부 내장. GROUP은 음악 폴더, MENU는 재생 설정. |
+
+CD·MD와 카세트의 OPEN으로 덮개 안을 볼 수 있습니다. 실제 CD/MD 읽기나 녹음, Net MD 전송을 구현하지는 않으며 모든 스킨이 같은 로컬 음악을 재생합니다.
+
+### 샘플 음원 출처
+
+- **2018 애국가 (오케스트라) 1절** · 안익태(작곡), 박인영(편곡), 최수열(지휘), 서울시립교향악단(연주). [한국저작권위원회 공유마당](https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200020&wrtSn=13209173) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [위키미디어 보관본](https://commons.wikimedia.org/wiki/File:National_Anthem_of_Republic_of_Korea_2018_Orchestral_(1_Verse_Version).ogg)의 Ogg 파일을 수정 없이 사용했습니다.

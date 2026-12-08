@@ -8,8 +8,9 @@
 <title>FlipTape · 로컬 레트로 플레이어</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=2">
-<script type="module" src="./app.mjs?v=2"></script>
+<link rel="stylesheet" href="./style.css?v=3">
+<link rel="stylesheet" href="./heritage.css?v=3">
+<script type="module" src="./app.mjs?v=3"></script>
 </head>
 <body>
 <main class="stage">
@@ -37,6 +38,7 @@
 </div>
 <div class="flash-keys" aria-label="곡 탐색"><button data-act="prev" aria-label="이전 곡">|◀</button><button data-act="play" aria-label="재생"><b>▶︎</b><small class="sr">PLAY</small></button><button data-act="next" aria-label="다음 곡">▶|</button></div>
 <div class="deck-bottom"><span><i></i> <span id="playState">STANDBY</span></span><span id="deckFeature">AUTO REVERSE</span></div>
+<div id="hardware" class="hardware" hidden aria-label="실물 기반 플레이어"></div>
 <button type="button" id="corner" class="corner" aria-label="스킨 및 음악 폴더 메뉴" aria-haspopup="dialog" aria-controls="console">···</button>
 </div>
 <p id="notice" role="status"></p>
@@ -53,7 +55,7 @@
 <div class="themes" id="themes" role="group" aria-label="스킨"></div>
 <button type="button" id="settings">내 스킨 · 기억한 폴더 관리</button>
 </section>
-<section data-panel="music" aria-label="음악 폴더" hidden><div class="import"><button id="choose" class="accent">＋ 음악 폴더 열기</button><button id="filesButton">파일 선택</button><button id="demo">샘플 테이프</button><input id="folderInput" type="file" webkitdirectory multiple hidden><input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.flac,.ogg,.opus,.aac,.wav" multiple hidden></div>
+<section data-panel="music" aria-label="음악 폴더" hidden><div class="import"><button id="choose" class="accent">＋ 음악 폴더 열기</button><button id="filesButton">파일 선택</button><button id="demo">샘플 테이프</button><button id="anthem">애국가 1절 듣기</button><input id="folderInput" type="file" webkitdirectory multiple hidden><input id="fileInput" type="file" accept="audio/*,.mp3,.m4a,.flac,.ogg,.opus,.aac,.wav" multiple hidden></div>
 <section class="library-zone" aria-label="음악 보관함">
 <div class="section-head"><strong><span>02</span> LIBRARY</strong><button id="rescan" hidden>폴더 다시 읽기</button></div>
 <div class="library-panel">

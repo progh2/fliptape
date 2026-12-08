@@ -1,0 +1,127 @@
+/* Device front-view redraws. Product photos are reference only, never shipped. */
+.stage .deck[data-model]:not([data-model=""]){display:block;max-width:none;padding:0;border:0;border-radius:0;background:radial-gradient(ellipse at 47% 40%,#323234,#18191b 65%,#0d0f12);box-shadow:none;color:#f0f0ed}
+.stage .deck[data-model]:not([data-model=""])>:not(.hardware):not(.corner){display:none}
+.stage .deck[data-model]:not([data-model=""]) .corner{right:max(5px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));color:#efefee}
+.hardware{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.25dvh,36px);padding:max(22px,env(safe-area-inset-top)) 10px max(13px,env(safe-area-inset-bottom))}
+.hw-body,.hw-remote{position:relative;flex:0 0 auto}
+.hw-body{container-type:inline-size;isolation:isolate;color:#26282a;width:var(--body-width);aspect-ratio:var(--body-ratio);border:1px solid #8d8e8d;box-shadow:0 5px 2px #0008,0 15px 28px #000a,inset 0 0 0 3px #fffc,inset 0 -6px 10px #03060f66}
+.hw-body::before{content:"";position:absolute;inset:2%;z-index:-1;border:1px solid #18191d65;border-radius:inherit;box-shadow:0 1px 0 #fff9}
+.hw-body.cassette-model{--body-ratio:77.7/109.1;--body-width:min(calc(100% - 12px),48dvh,540px);border-radius:8% 8% 5% 5%;background:repeating-linear-gradient(90deg,#ffffff20 0 1px,#0000 1px 3px),linear-gradient(105deg,#dce0e2,#b0b4b6 49%,#e5e6e5 60%,#9ba0a5)}
+.hw-brand{position:absolute;inset:5% 7% auto;display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:800}
+.hw-make{font:900 clamp(14px,7cqw,37px)/1 Georgia,serif;letter-spacing:.03em}
+.hw-model{font:700 clamp(8px,3.1cqw,15px)/1 ui-monospace,monospace;white-space:nowrap}
+.hw-mark{position:absolute;bottom:12%;left:8%;font:900 italic clamp(11px,6.6cqw,30px)/1 system-ui;letter-spacing:-.055em;white-space:nowrap}
+.hw-spec{position:absolute;bottom:7%;left:8%;font:750 clamp(7px,3cqw,13px)/1 ui-monospace,monospace;letter-spacing:.15em;white-space:nowrap}
+.hw-eject.hw-key{position:absolute;top:43%;right:-2px;z-index:1;background:linear-gradient(100deg,#96999d,#e5e8ea);color:#202431;border:1px solid #535860;border-radius:4px 0 0 4px;min-width:30px;min-height:42px;font-size:9px;padding:2px 4px;box-shadow:0 2px 2px #0007;writing-mode:vertical-rl;letter-spacing:.12em}
+.hw-edge{position:absolute;top:25%;left:8%;right:8%;height:46%;border:1px solid #31363d88;border-radius:6% 6% 9% 9%;box-shadow:inset 0 3px 2px #e9ecee88,0 1px 0 #fff9;background:linear-gradient(148deg,#bcbfc266,#7f899322)}
+.hw-seam{display:block;position:absolute;height:58%;width:12%;left:44%;top:20%;border-radius:60px;background:linear-gradient(90deg,#24272b,#5b6570 40%,#23252a);border:1px solid #222;box-shadow:0 1px 1px #fffa,inset 0 2px 5px #000}
+.hw-batt{position:absolute;left:7%;bottom:7%;font:750 8px ui-monospace,monospace}
+.hw-batt::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:5px;background:#472620;border:1px solid #321e18}
+.is-playing .hw-batt::before{background:#f04a30;box-shadow:0 0 7px #df2e28}
+[data-model=hs-px1000] .hw-body{--body-ratio:76.2/107.5;background:repeating-linear-gradient(0deg,#ffffff10 0 1px,transparent 1px 3px),linear-gradient(120deg,#c9c1a6,#e7dfc7 42%,#9e987f);color:#393628;border-color:#9c9479}
+[data-model=hs-px1000] .hw-make{font:bold clamp(15px,9cqw,42px)/1 system-ui;color:#6d5524;letter-spacing:.08em}
+[data-model=hs-px1000] .hw-brand{inset:auto 9% 17%}
+[data-model=hs-px1000] .hw-mark{font-size:clamp(8px,3cqw,15px);bottom:10%;letter-spacing:.04em}
+[data-model=hs-px1000] .hw-spec{bottom:5.5%}
+.hw-eq{position:absolute;top:18%;left:20%;width:60%;height:55%;border:3px solid #353a32;background:#aab5a5;border-radius:14%;box-shadow:inset 0 2px 6px #192a2655,0 2px 0 #fff8;padding:7% 7% 9%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:6%;color:#3e4b42}
+.hw-eq-label{font:650 clamp(7px,2.6cqw,12px)/1.2 ui-monospace,monospace;letter-spacing:.035em;text-align:center}
+.hw-eq-bars{display:flex;align-items:flex-end;justify-content:space-between;gap:7%;border-bottom:1px solid #26372b88;background:repeating-linear-gradient(to top,#41574514 0 1px,transparent 1px 11%)}
+.hw-eq-bar{display:block;width:14%;height:var(--h,50%);opacity:.66;background:repeating-linear-gradient(to top,#2d4838 0 4px,#aab5a5 4px 6px);transform-origin:bottom}
+.hw-eq-bar:nth-child(2){--h:76%;animation-delay:-.39s!important}.hw-eq-bar:nth-child(3){--h:61%;animation-delay:-.25s!important}.hw-eq-bar:nth-child(4){--h:88%;animation-delay:-.54s!important}.hw-eq-bar:nth-child(5){--h:45%;animation-delay:-.15s!important}
+.is-playing .hw-eq-bar{animation:hw-gauge .8s alternate infinite steps(4)}
+@keyframes hw-gauge{from{transform:scaleY(.38)}to{transform:scaleY(1)}}
+
+/* RM-style wired stick with separation between the face and volume end cap. */
+.hw-remote{--side:#555a61;display:flex;position:relative;width:min(calc(100% - 16px),69dvh,614px);height:clamp(76px,12dvh,126px);border-radius:19px;background:linear-gradient(160deg,#b6b9c0,#3e444c 51%,#24272d);border:1px solid #777d87;box-shadow:0 10px 17px #0009,inset 0 1px 1px #fffa;color:#ecede9;padding:5px 5px 5px 12px}
+.hw-lead{position:absolute;pointer-events:none;width:32%;height:clamp(29px,6dvh,58px);bottom:59%;right:100%;border:4px solid #141517;border-top-color:transparent;border-left-color:transparent;border-radius:0 0 35px 0;filter:drop-shadow(1px 1px 0 #4b4d50)}
+.hw-remote-face{display:grid;min-width:0;flex:1;grid-template-rows:auto minmax(22px,1fr) minmax(24px,1.1fr);gap:3px}
+.hw-remote-label{display:flex;justify-content:space-between;font:800 clamp(7px,2.2vw,11px)/1 ui-monospace,monospace;letter-spacing:.1em;margin:0 4px}
+.hw-lcd{display:grid;min-width:0;overflow:hidden;color:#1b3221;background:repeating-linear-gradient(0deg,#253b2922 0 1px,transparent 1px 3px),linear-gradient(120deg,#b9c9a0,#a8be9b);border:2px solid #21252b;border-radius:5px;box-shadow:inset 0 1px 4px #0d211780;align-content:center;gap:2px;padding:3px 7px;font:750 clamp(9px,3vw,15px)/1 ui-monospace,monospace}
+.hw-lcd-row{display:flex;justify-content:space-between;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hw-song{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.76em}
+.hw-battery{letter-spacing:-.18em;margin-right:2px;opacity:.72}
+.hw-remote-buttons{display:flex;gap:3px}
+.hw-key{background:linear-gradient(#737986,#373c45);border:1px solid #262b32;color:#fff;border-radius:6px;min-width:0;min-height:0;padding:0 4px;box-shadow:inset 0 1px 0 #ffffff66,0 1px 1px #0009;display:grid;place-items:center;font:800 clamp(10px,3.3vw,16px)/1 ui-monospace,monospace;touch-action:manipulation;font-variant-emoji:text}
+.hw-key:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #000b}
+.hw-key:focus-visible{outline:2px solid #76d9ff;outline-offset:1px}
+.hw-remote-buttons .hw-key{flex:1}
+.hw-remote-buttons .hw-play{background:linear-gradient(#d4d6db,#9b9fa7);color:#202327;flex:1.55}
+.hw-remote-grip{width:clamp(35px,10vw,58px);flex:none;margin-left:5px;border-left:1px solid #16191d;background:repeating-linear-gradient(0deg,#d4d4d41f 0 1px,transparent 1px 3px),linear-gradient(#4c5057,#22262d);border-radius:0 13px 13px 0;display:grid;grid-template-rows:1fr auto 1fr;gap:2px;padding:2px 3px 2px 5px}
+.hw-vol{font:750 7px/1 ui-monospace,monospace;text-align:center}
+[data-model=hs-px1000] .hw-remote{--side:#59594b;background:linear-gradient(155deg,#8c8a78,#454437 56%,#29271d);border-color:#878272}
+[data-model=hs-px1000] .hw-lcd{background:linear-gradient(90deg,#dcdbb8,#a5b4a0)}
+
+/* D-EJ2000: nearly round magnesium lid, side catch and separate RM-MC32EL. */
+.hw-body.cd{--body-ratio:127/133.8;--body-width:min(calc(100% - 12px),63dvh,645px);border-radius:48% 48% 49% 49%/46% 46% 52% 52%;text-align:center;background:repeating-linear-gradient(80deg,#fff2 0 1px,transparent 1px 3px),linear-gradient(145deg,#e7e7e7,#a8aaae 35%,#d7d9da 65%,#8e9197);box-shadow:0 6px 2px #111279,0 18px 29px #000a,inset 0 0 0 3px #f9f9f9}
+.cd .hw-brand{inset:22% 0 auto;display:block}
+.cd .hw-model{position:absolute;top:29cqw;left:0;right:0}
+.cd .hw-mark{left:0;right:0;bottom:27%;font-size:clamp(13px,7cqw,38px)}
+.cd .hw-spec{left:0;right:0;bottom:19%;font-size:clamp(7px,2.7cqw,15px)}
+.cd .hw-eject.hw-key{right:10%;top:auto;bottom:10%;min-width:42px;min-height:27px;border-radius:7px;writing-mode:horizontal-tb}
+[data-model=d-ej2000] .hw-remote{background:linear-gradient(165deg,#d9dde2,#886f80 47%,#323743 52%,#262b31);border-radius:22px}
+[data-model=d-ej2000] .hw-lcd{background:linear-gradient(135deg,#c8e6c4,#9dbaa0)}
+
+/* Net MD: manual's broad horizontal shell with integrated LCD and 4-way key. */
+.hw-body.md{--body-ratio:81/74.4;--body-width:min(calc(100% - 16px),85dvh,670px);border-radius:11% 10% 12% 12%;color:#e6e7eb;border-color:#696a6e;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,#0000 1px 3px),linear-gradient(145deg,#494d50,#303336 66%,#202427);box-shadow:0 6px 0 #090a0c,0 12px 24px #000d,inset 0 0 0 2px #9999,inset 0 -7px 16px #000a}
+.md .hw-brand{inset:35% 54% auto 7%;display:block}
+.md .hw-make{font-size:clamp(14px,7cqw,41px)}
+.md .hw-model{position:absolute;top:46cqw;left:0}
+.md .hw-mark{left:7%;bottom:16%;font-size:clamp(10px,4.2cqw,22px)}
+.md .hw-spec{left:7%;bottom:9%;font-size:clamp(7px,2.7cqw,13px)}
+.md .hw-lcd{position:absolute;left:37%;top:29%;width:34%;height:18%;border-width:4px;border-radius:19% 4% 4% 19%;background:linear-gradient(135deg,#bba9d2,#9382ad);color:#242038;padding-inline:4px}
+.md .hw-md-pad,.flash .hw-stick{position:absolute;border-radius:50%;background:conic-gradient(from 32deg,#ddd,#747f8a,#e8ebee,#555d66,#ddd);border:2px solid #101219;box-shadow:0 0 0 2px #898887,inset 0 0 0 4px #292c31;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:1px;padding:4px}
+.md .hw-md-pad{width:29%;aspect-ratio:1;right:5%;top:24%}
+.hw-md-pad .hw-key,.hw-stick .hw-key{background:#3a414a80;min-height:0;border:0;padding:0;border-radius:50%;font-size:clamp(8px,3cqw,16px)}
+.hw-md-pad .hw-play,.hw-stick .hw-play{grid-area:2/2;color:#18212c;background:#d7dbe1}
+.hw-md-pad .hw-stop{grid-area:3/2}.hw-md-pad .hw-prev,.hw-stick .hw-prev{grid-area:2/1}.hw-md-pad .hw-next,.hw-stick .hw-next{grid-area:2/3}
+.md .hw-md-volume{position:absolute;left:57%;top:53%;display:grid;justify-items:center;gap:4px}
+.md .hw-md-volume .hw-key{width:clamp(23px,8cqw,43px);aspect-ratio:1;min-height:0;padding:0;background:linear-gradient(#d1d4d7,#686f75);border-radius:50%;color:#191c20}
+.md .hw-md-menu{position:absolute;right:15%;top:6%;display:grid;gap:4px}
+.md .hw-md-menu .hw-key{min-width:44px;height:clamp(20px,7cqw,37px);font-size:clamp(6px,2.2cqw,13px);border-radius:13px}
+.md .hw-eject.hw-key{right:4%;top:auto;bottom:5%;min-height:28px;min-width:46px;writing-mode:horizontal-tb;border-radius:6px}
+
+/* YP-T5V cobalt flash capsule. LCD is authored inline for legibility. */
+.hw-body.flash{--body-ratio:23/54;--body-width:min(calc(100% - 20px),37dvh,290px);color:#e1edf7;border-color:#7892c2;border-radius:15% / 7%;background:linear-gradient(90deg,#283f74,#557dbb 11%,#8da8ca 18%,#c8d3e4 21%,#b6c4d9 70%,#4d6ba5 72%,#233365);box-shadow:0 8px 0 #182953,0 16px 32px #000a,inset 0 2px 4px #d9eaff}
+.flash .hw-brand{inset:4% 7% auto;color:#1f3558;display:block;text-align:center}
+.flash .hw-make{font-size:clamp(12px,6cqw,25px)}
+.flash .hw-model{position:absolute;top:198cqw;left:0;right:0;font-size:clamp(10px,5cqw,18px)}
+.flash .hw-mark{left:0;right:0;text-align:center;bottom:17%;font-size:clamp(21px,17cqw,55px);color:#253a61}
+.flash .hw-spec{bottom:10%;left:0;right:0;text-align:center;color:#283d65;font-size:clamp(7px,4.9cqw,13px)}
+.flash .hw-stick{width:55%;aspect-ratio:1;left:21%;top:14%;box-shadow:0 0 0 2px #e5e7ef,inset 0 0 0 4px #20334b}
+.flash .hw-stick .hw-plus{grid-area:1/2}.flash .hw-stick .hw-minus{grid-area:3/2}
+.flash .hw-lcd{position:absolute;left:10%;top:43%;width:76%;height:22%;background:linear-gradient(130deg,#56d2f3,#3292cb);color:#082b48;border:5px solid #132a50;border-radius:10%;font-size:clamp(10px,7cqw,18px)}
+.hw-strap{position:absolute;top:-1.5%;left:60%;width:19%;height:4%;border-radius:50%;border:3px double #becbdc;background:#13223d}
+
+/* Media under the lid is stylised and labels stay local. */
+.hw-tray{position:absolute;inset:11% 9% 19%;z-index:1;border:2px solid #191a1d;border-radius:8%;background:radial-gradient(ellipse,#42454a,#1c2026);display:grid;place-items:center;box-shadow:inset 0 0 17px #000}
+.hw-body.is-open .hw-eject{z-index:2}
+.cd .hw-tray{inset:7%;border-radius:50%;text-align:center}
+.md .hw-tray{inset:8% 15%}
+.hw-media{position:relative;overflow:hidden;display:grid;place-items:center;color:#eff1ef;font:800 clamp(8px,4cqw,17px)/1 ui-monospace,monospace;min-width:0}
+.hw-media-title{position:absolute;left:8%;right:8%;top:9%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center}
+.hw-cassette{height:84%;width:71%;border:2px solid #9a7c5e;border-radius:10%;background:linear-gradient(140deg,#57493b,#2b2522)}
+.hw-cassette .hw-media-title{background:#e8ca91;color:#2b271e;padding:7px 3px;top:12%}
+.hw-media-code{position:absolute;top:4%;left:9%;font-size:8px}
+.hw-media-reels{height:61%;width:58%;border-radius:23px;background:#141316;display:flex;flex-direction:column;align-items:center;justify-content:space-around;margin-top:15%}
+.hw-reel{width:59%;aspect-ratio:1;border:4px solid #8a7e6b;border-radius:50%;background:repeating-conic-gradient(#d2c7aa 0 22deg,#2a2925 22deg 48deg)}
+.hw-disc{width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#191f24 0 7%,#d4e0de 8% 13%,transparent 14%),conic-gradient(#9aa4b5,#dfd5e0,#b5ddd9,#bcc8fc,#fddeb4,#969fab);color:#20263a;border:2px solid #c5cbd0}
+.hw-disc .hw-media-title{top:65%;margin:0 auto;max-width:70%}
+.hw-mini{width:74%;aspect-ratio:64/68;border-radius:8%;background:linear-gradient(135deg,#42548a,#6572b4);border:2px solid #8f9aab}
+.hw-mini .hw-media-title{top:66%;background:#e1dfd1;padding:8px 2px;color:#283445}
+.hw-shutter{position:absolute;top:1%;left:23%;right:23%;height:53%;background:linear-gradient(145deg,#b9c2cd,#dae1ea,#8e99a9);border:1px solid #626c7b}
+@media(min-aspect-ratio:13/10) and (min-width:600px){
+ .hardware:has(.hw-remote){flex-direction:row;gap:clamp(20px,5vw,80px)}
+ .hardware:has(.hw-remote) .hw-body.cassette-model{--body-width:min(42vw,62dvh,585px)}
+ .hardware:has(.hw-remote) .hw-body.cd{--body-width:min(46vw,80dvh,645px)}
+ .hw-remote{width:min(39vw,530px)}
+ .hw-lead{width:20%;transform:translateY(35%)}
+}
+@media(max-height:410px){.hardware{gap:7px;padding-block:6px}.hw-remote{height:62px}.hw-remote-grip{width:34px}.hw-body.cassette-model{--body-width:min(calc(100% - 20px),43dvh,450px)}}
+@media(prefers-reduced-motion:reduce){.is-playing .hw-eq-bar{animation:none}}
+.flash .hw-model{top:185cqw}
+.flash .hw-spec{bottom:6%}
+.md .hw-lcd{left:34%;width:34%}
+.md .hw-lcd-row{gap:2px;font-size:.88em}
+.md .hw-brand{top:34%}
+.hw-remote .hw-lead{width:9%;height:clamp(28px,6dvh,60px);right:96%;bottom:95%;border:3px solid #17191b;border-right-color:transparent;border-bottom-color:transparent;border-radius:48% 0 0 0}
+@media(min-aspect-ratio:13/10) and (min-width:600px){.hw-remote .hw-lead{right:96%;bottom:40%;width:25%;height:47%;transform:translateY(-36%);border-radius:0 0 0 52%;border-top:0;border-bottom:3px solid #17191b}}

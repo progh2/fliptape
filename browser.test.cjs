@@ -43,8 +43,9 @@ const file=name=>path.resolve(__dirname,'./demo-'+name+'.mp3');
   await btn('테이프 면 뒤집기').click();await p.waitForFunction(()=>document.querySelector('audio').currentSrc.includes('night')&&!document.querySelector('audio').paused);
   assert.equal(await text('#bigSide'),'B');assert.match(await text('#nowTitle'),/Night/);
   await p.waitForFunction(()=>document.querySelector('audio').duration>4);
-  await btn('10초 앞으로 감기').click();assert.ok((await audio()).time>5);
-  await btn('10초 뒤로 감기').click();assert.ok((await audio()).time<4);
+  await btn('일시정지').click();
+  await btn('10초 앞으로 감기').click();await p.waitForFunction(()=>document.querySelector('audio').currentTime>5);
+  await btn('10초 뒤로 감기').click();await p.waitForFunction(()=>document.querySelector('audio').currentTime<4);
   await music();await p.locator('#filter').selectOption('playlist');
   await btn('＋ 새 목록').click();await p.getByLabel('재생목록 이름').fill('퇴근길');await btn('만들기').click();
   await p.locator('#fileInput').setInputFiles([file('amber'),file('violet')]);await music();
@@ -60,7 +61,27 @@ const file=name=>path.resolve(__dirname,'./demo-'+name+'.mp3');
   await p.locator('.album img').waitFor();assert.equal(await p.locator('.album img').count(),1);
   await btn('스킨').click();await btn('내 스킨 · 기억한 폴더 관리').click();await p.getByLabel('새 스킨 이름').fill('나의 카세트');await btn('나만의 스킨 추가').click();assert.equal(await btn('나의 카세트').getAttribute('aria-pressed'),'true');await btn('플레이어로 돌아가기').click();
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  await c.setOffline(true);await p.reload();assert.ok(await p.locator('#deck').isVisible());await music();await btn('샘플 테이프').click();await btn('재생').click();await p.waitForFunction(()=>!document.querySelector('audio').paused&&document.querySelector('audio').duration>0);
+  await music();await btn('애국가 1절 듣기').click();
+  await p.waitForFunction(()=>document.querySelector('audio').currentSrc.includes('demo-anthem.ogg')&&document.querySelector('audio').duration>75&&!document.querySelector('audio').paused);
+  const anthemSrc=(await audio()).src;
+  const gears=[['Sony WM-EX610 · 카세트','wm-ex610',77.7/109.1,true],['Aiwa HS-PX1000 · 카세트','hs-px1000',76.2/107.5,true],['Samsung yepp YP-T5V','yp-t5v',23/54,false],['Sony D-EJ2000 · CD','d-ej2000',127/133.8,true],['Sony MZ-NE410 · Net MD','mz-ne410',81/74.4,false]];
+  for(const [name,id,ratio,remote] of gears){
+   await skin(name);
+   assert.equal(await p.locator('#deck').getAttribute('data-model'),id);
+   assert.equal((await audio()).src,anthemSrc);assert.equal((await audio()).paused,false);
+   assert.equal(await p.locator('.hw-remote').count(),Number(remote));
+   assert.ok(await p.locator('.hw-lcd').isVisible());
+   assert.match(await text('.hw-song'),/애국가/);
+   const bounds=await p.locator('.hw-body').boundingBox();
+   assert.ok(Math.abs(bounds.width/bounds.height-ratio)<.015,id+" "+JSON.stringify(bounds)+" expected "+ratio);
+   assert.ok(bounds.y>=0&&bounds.y+bounds.height<=height+1);
+   if(process.env.SCREENSHOTS)await p.screenshot({path:'/tmp/ft3-'+id+'-'+width+'.png'});
+  }
+  await btn('그룹 및 음악 폴더').click();assert.ok(await btn('샘플 테이프').isVisible());await btn('플레이어로 돌아가기').click();
+  await btn('뚜껑 열기').click();assert.ok(await p.locator('.hw-mini').isVisible());assert.equal((await audio()).paused,true);
+  await btn('뚜껑 닫기').click();assert.equal(await p.locator('.hw-mini').isVisible(),false);
+  await skin('카세트 · 세로형');
+  await c.setOffline(true);await p.reload();assert.ok(await p.locator('#deck').isVisible());await music();await btn('애국가 1절 듣기').click();await p.waitForFunction(()=>document.querySelector('audio').duration>75&&!document.querySelector('audio').paused);await btn('정지').click();await music();await btn('샘플 테이프').click();await music();await p.locator('#tracks .track-main').first().click();await p.waitForFunction(()=>document.querySelector('audio').currentSrc.includes('demo-amber')&&!document.querySelector('audio').paused);
   assert.deepEqual(errors,[]);await c.close();console.log('PASS '+width+'px: file playback, skins, wheel drag, tape sides, seek, renamed copy, playlist, cover, offline audio');
  }
  }finally{await b.close();}
